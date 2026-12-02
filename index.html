@@ -744,7 +744,7 @@ function translateStatic(){
       el.textContent = lang==='en' ? (t('onSale')+' · '+mon+' '+m[1]) : (t('onSale')+' · '+m[1]+' de '+mon); }
   });
   const ld = $('#legalDoc');
-  if(ld && typeof curLegal!=='undefined') ld.innerHTML = (LEGAL[lang]||LEGAL.es)[curLegal];
+  if(ld && typeof curLegal!=='undefined'){ try { ld.innerHTML = (LEGAL[lang]||LEGAL.es)[curLegal]; } catch(e) {} }
 }
 function setLang(l){
   if(!I18N[l]) l='es';
