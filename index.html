@@ -219,6 +219,7 @@ header{background:rgba(8,8,10,.66);backdrop-filter:blur(16px) saturate(1.35);-we
 .marquee:hover .mq-track,.marquee.paused .mq-track{animation-play-state:paused}
 .mq-track span{font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--silver);white-space:nowrap;padding:0 20px}
 .mq-track b{color:var(--red2);font-size:11px;align-self:center}
+@keyframes mqx{to{transform:translateX(-50%)}}
 /* SCROLL REVEAL: el JS añade .rv solo como mejora; por defecto todo es visible */
 .rv{opacity:0;transform:translateY(24px)}
 .rv.rv-in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.65,.25,1)}
@@ -227,7 +228,7 @@ header{background:rgba(8,8,10,.66);backdrop-filter:blur(16px) saturate(1.35);-we
 #gate::before{content:"";position:absolute;inset:-50px;background:radial-gradient(42% 34% at 28% 18%,rgba(225,6,0,.22),transparent 70%),radial-gradient(38% 32% at 76% 82%,rgba(170,170,190,.12),transparent 70%);transform:translate3d(var(--gx,0px),var(--gy,0px),0);transition:transform .4s ease-out;pointer-events:none}
 #gate>*{position:relative;z-index:1}
 .sc-mega{transform:translateX(-50%) translateY(var(--py,0px))}
-.sc-slide::before{transform:translateY(calc(var(--py,0px)*-.45)) scale(1.06)}
+.sc-slide::before{transform:translateY(var(--py2,0px)) scale(1.06)}
 @media (prefers-reduced-motion:reduce){
  .mq-track{animation:none}
  .rv{opacity:1;transform:none}
@@ -875,7 +876,7 @@ function initFX(){
     const scFX = document.getElementById('showcase');
     let tickFX = false;
     const updFX = ()=>{ tickFX = false; if(!scFX) return; const r = scFX.getBoundingClientRect();
-      if(r.bottom > 0 && r.top < window.innerHeight){ scFX.style.setProperty('--py', Math.round(-r.top * .14) + 'px'); } };
+      if(r.bottom > 0 && r.top < window.innerHeight){ const pyv = Math.round(-r.top * .14); scFX.style.setProperty('--py', pyv + 'px'); scFX.style.setProperty('--py2', Math.round(-pyv * .45) + 'px'); } };
     window.addEventListener('scroll', ()=>{ if(!tickFX){ tickFX = true; requestAnimationFrame(updFX); } }, {passive:true});
     updFX();
     const gateFX = document.getElementById('gate');
