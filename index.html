@@ -870,7 +870,7 @@ function initFX(){
   prepReveal();
   if(!RM_FX && 'MutationObserver' in window){
     let pendFX = false;
-    new MutationObserver(()=>{ if(pendFX) return; pendFX = true; requestAnimationFrame(()=>{ pendFX = false; prepReveal(); }); }).observe(document.body, {childList:true, subtree:true});
+    new MutationObserver(()=>{ if(pendFX) return; pendFX = true; setTimeout(()=>{ pendFX = false; prepReveal(); }, 120); }).observe(document.body, {childList:true, subtree:true});
   }
   if(!RM_FX){
     const scFX = document.getElementById('showcase');
