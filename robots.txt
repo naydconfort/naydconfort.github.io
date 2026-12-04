@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naydconfort.github.io/sitemap.xml
