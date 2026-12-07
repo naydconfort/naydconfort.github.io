@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ysaax_Barber 💈 Citas</title>
+<meta name="description" content="Ysaax_Barber — Reserva tu cita en un minuto: elige corte, día y hora. Fines de semana y festivos en Barcelona.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#111;color:#f5f0e8}
+.w{max-width:520px;margin:0 auto;padding:20px 16px 40px}header{text-align:center;padding:24px 0 4px}
+h1{font-size:2rem}header p{color:#cfc8ba;margin-top:8px}.pr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.pr span{border:1px solid #e8b64c;color:#e8b64c;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem}
+section{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:16px;padding:18px;margin-top:16px}
+h2{font-size:1.05rem;margin-bottom:6px}.n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8b64c;color:#111;font-weight:800;margin-right:8px;font-size:.9rem}
+.nota{color:#bdb5a4;font-size:.9rem;margin-bottom:10px}.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ops1{grid-template-columns:1fr}button.op{background:#242424;color:#f5f0e8;border:2px solid #3a3a3a;border-radius:12px;padding:13px 10px;font-size:1rem;cursor:pointer}
+button.op small{display:block;color:#e8b64c;font-weight:700;margin-top:4px}button.op.sel{border-color:#e8b64c;background:#2e2818}
+label{display:block;font-size:.9rem;color:#cfc8ba;margin:12px 0 6px}input{width:100%;padding:13px;border-radius:10px;border:2px solid #3a3a3a;background:#242424;color:#f5f0e8;font-size:1rem}
+#res{width:100%;margin-top:20px;background:#e8b64c;color:#111;border:none;border-radius:12px;padding:16px;font-size:1.1rem;font-weight:800;cursor:pointer}
+#ok{display:none;margin-top:16px;background:#17301c;border:1px solid #3f9e57;border-radius:16px;padding:18px;text-align:center}
+#ok h3{color:#7be495;margin-bottom:8px}#err{display:none;margin-top:16px;background:#3a1717;border:1px solid #b04444;color:#ffb3b3;border-radius:12px;padding:12px;text-align:center}
+footer{text-align:center;color:#9b9587;font-size:.85rem;margin-top:24px}
+</style></head><body><div class="w">
+<header><h1>Ysaax_Barber 💈</h1><p>Reserva tu cita en un minuto: elige corte, día y hora.</p>
+<div class="pr"><span>6 € — Cualquier corte</span><span>8 € — Corte + barba o cejas</span></div></header>
+<section><h2><span class="n">1</span>Elige tu corte</h2><div class="ops" id="cortes">
+<button type="button" class="op" data-v="Taper Fade">Taper Fade<small>6 €</small></button>
+<button type="button" class="op" data-v="Mid Fade">Mid Fade<small>6 €</small></button>
+<button type="button" class="op" data-v="Low Fade">Low Fade<small>6 €</small></button>
+<button type="button" class="op" data-v="Mohicano">Mohicano<small>6 €</small></button>
+<button type="button" class="op" data-v="Mid Taper">Mid Taper<small>6 €</small></button>
+<button type="button" class="op" data-v="High Taper">High Taper<small>6 €</small></button></div></section>
+<section><h2><span class="n">2</span>¿Algo más?</h2><div class="ops ops1" id="extras">
+<button type="button" class="op sel" data-v="Solo corte" data-p="6">Solo corte<small>6 €</small></button>
+<button type="button" class="op" data-v="Corte + barba" data-p="8">Corte + barba<small>8 €</small></button>
+<button type="button" class="op" data-v="Corte + cejas" data-p="8">Corte + cejas<small>8 €</small></button></div></section>
+<section><h2><span class="n">3</span>Día</h2><p class="nota">Solo fines de semana y festivos de Barcelona.</p><div class="ops" id="dias"></div></section>
+<section><h2><span class="n">4</span>Hora</h2><p class="nota" id="nh">Primero elige un día.</p><div class="ops" id="horas"></div></section>
+<section><h2><span class="n">5</span>Tus datos</h2>
+<label for="nom">Nombre</label><input id="nom" type="text" autocomplete="name" placeholder="Tu nombre">
+<label for="tel">Teléfono</label><input id="tel" type="tel" autocomplete="tel" placeholder="Tu teléfono">
+<button id="res" type="button">Reservar cita</button><div id="err"></div>
+<div id="ok"><h3>✅ ¡Cita reservada!</h3><p id="resumen"></p></div></section>
+<footer>Ysaax_Barber 💈 · Fines de semana y festivos de Barcelona · 10:00 – 20:00</footer></div>
+<script>
+const S={corte:null,extra:'Solo corte',precio:6,dia:null,hora:null};
+function grupo(id,cb){const b=document.getElementById(id);b.addEventListener('click',e=>{const x=e.target.closest('button.op');if(!x)return;b.querySelectorAll('button.op').forEach(y=>y.classList.remove('sel'));x.classList.add('sel');cb(x)})}
+grupo('cortes',b=>S.corte=b.dataset.v);grupo('extras',b=>{S.extra=b.dataset.v;S.precio=+b.dataset.p});
+grupo('dias',b=>{S.dia=b.dataset.v;S.hora=null;pintar()});grupo('horas',b=>S.hora=b.dataset.v);
+const dias=[['Mar 8 Dic',1],['Sáb 12 Dic',0],['Dom 13 Dic',0],['Sáb 19 Dic',0],['Dom 20 Dic',0],['Vie 25 Dic',1],['Sáb 26 Dic',1],['Dom 27 Dic',0],['Vie 1 Ene',1],['Sáb 2 Ene',0],['Dom 3 Ene',0],['Mié 6 Ene',1]];
+const bd=document.getElementById('dias');dias.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='op';b.dataset.v=d[0];b.innerHTML=d[0]+(d[1]?'<small>Festivo</small>':'');bd.appendChild(b)});
+function pintar(){document.getElementById('nh').textContent='Horario: 10:00 – 20:00';const h=document.getElementById('horas');h.innerHTML='';for(let i=10;i<20;i++){const b=document.createElement('button');b.type='button';b.className='op';b.dataset.v=i+':00';b.textContent=i+':00';h.appendChild(b)}}
+document.getElementById('res').addEventListener('click',()=>{const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.trim(),err=document.getElementById('err');
+const falta=!S.corte?'elige un corte':!S.dia?'elige un día':!S.hora?'elige una hora':!nom?'escribe tu nombre':!tel?'escribe tu teléfono':null;
+if(falta){err.textContent='⚠️ Te falta: '+falta+'.';err.style.display='block';document.getElementById('ok').style.display='none';return}
+err.style.display='none';document.getElementById('resumen').textContent=nom+' · '+S.extra+' ('+S.corte+') · '+S.dia+' a las '+S.hora+' · '+S.precio+' € · Tel: '+tel;const ok=document.getElementById('ok');ok.style.display='block';ok.scrollIntoView({behavior:'smooth'})});
+</script></body></html>
