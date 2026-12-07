@@ -3,53 +3,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ysaax_Barber 💈 Citas</title>
 <meta name="description" content="Ysaax_Barber — Reserva tu cita en un minuto: elige corte, día y hora. Fines de semana y festivos en Barcelona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#111;color:#f5f0e8}
-.w{max-width:520px;margin:0 auto;padding:20px 16px 40px}header{text-align:center;padding:24px 0 4px}
-h1{font-size:2rem}header p{color:#cfc8ba;margin-top:8px}.pr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
-.pr span{border:1px solid #e8b64c;color:#e8b64c;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem}
-section{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:16px;padding:18px;margin-top:16px}
-h2{font-size:1.05rem;margin-bottom:6px}.n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8b64c;color:#111;font-weight:800;margin-right:8px;font-size:.9rem}
-.nota{color:#bdb5a4;font-size:.9rem;margin-bottom:10px}.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.ops1{grid-template-columns:1fr}button.op{background:#242424;color:#f5f0e8;border:2px solid #3a3a3a;border-radius:12px;padding:13px 10px;font-size:1rem;cursor:pointer}
-button.op small{display:block;color:#e8b64c;font-weight:700;margin-top:4px}button.op.sel{border-color:#e8b64c;background:#2e2818}
-label{display:block;font-size:.9rem;color:#cfc8ba;margin:12px 0 6px}input{width:100%;padding:13px;border-radius:10px;border:2px solid #3a3a3a;background:#242424;color:#f5f0e8;font-size:1rem}
-#res{width:100%;margin-top:20px;background:#e8b64c;color:#111;border:none;border-radius:12px;padding:16px;font-size:1.1rem;font-weight:800;cursor:pointer}
-#ok{display:none;margin-top:16px;background:#17301c;border:1px solid #3f9e57;border-radius:16px;padding:18px;text-align:center}
-#ok h3{color:#7be495;margin-bottom:8px}#err{display:none;margin-top:16px;background:#3a1717;border:1px solid #b04444;color:#ffb3b3;border-radius:12px;padding:12px;text-align:center}
-footer{text-align:center;color:#9b9587;font-size:.85rem;margin-top:24px}
-</style></head><body><div class="w">
-<header><h1>Ysaax_Barber 💈</h1><p>Reserva tu cita en un minuto: elige corte, día y hora.</p>
-<div class="pr"><span>6 € — Cualquier corte</span><span>8 € — Corte + barba o cejas</span></div></header>
-<section><h2><span class="n">1</span>Elige tu corte</h2><div class="ops" id="cortes">
-<button type="button" class="op" data-v="Taper Fade">Taper Fade<small>6 €</small></button>
-<button type="button" class="op" data-v="Mid Fade">Mid Fade<small>6 €</small></button>
-<button type="button" class="op" data-v="Low Fade">Low Fade<small>6 €</small></button>
-<button type="button" class="op" data-v="Mohicano">Mohicano<small>6 €</small></button>
-<button type="button" class="op" data-v="Mid Taper">Mid Taper<small>6 €</small></button>
-<button type="button" class="op" data-v="High Taper">High Taper<small>6 €</small></button></div></section>
-<section><h2><span class="n">2</span>¿Algo más?</h2><div class="ops ops1" id="extras">
-<button type="button" class="op sel" data-v="Solo corte" data-p="6">Solo corte<small>6 €</small></button>
-<button type="button" class="op" data-v="Corte + barba" data-p="8">Corte + barba<small>8 €</small></button>
-<button type="button" class="op" data-v="Corte + cejas" data-p="8">Corte + cejas<small>8 €</small></button></div></section>
-<section><h2><span class="n">3</span>Día</h2><p class="nota">Solo fines de semana y festivos de Barcelona.</p><div class="ops" id="dias"></div></section>
-<section><h2><span class="n">4</span>Hora</h2><p class="nota" id="nh">Primero elige un día.</p><div class="ops" id="horas"></div></section>
-<section><h2><span class="n">5</span>Tus datos</h2>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#f3efe7;color:#161616}
+h1,h2,.cond{font-family:'Oswald','Arial Narrow',sans-serif}
+.stripe{height:18px;background:repeating-linear-gradient(-48deg,#d9232e 0 26px,#fff 26px 52px,#2456c8 52px 78px)}
+header{background:#101010;color:#fff}
+.hwrap{max-width:640px;margin:0 auto;padding:26px 20px 24px}
+h1{font-size:2.6rem;font-weight:700;letter-spacing:.5px;line-height:1}
+h1 .r{color:#e0232e}
+.pole{font-size:2.1rem;vertical-align:2px;margin-left:10px}
+header p{color:#d8d8d8;margin-top:10px;font-size:.98rem}
+.pr{display:flex;gap:12px;margin-top:18px}
+.pr div{border:1.5px solid #3d3d3d;border-radius:12px;padding:10px 16px 9px;min-width:128px}
+.pr b{display:block;font-size:1.35rem}
+.pr span{color:#c9c9c9;font-size:.8rem}
+main{max-width:640px;margin:0 auto;padding:18px 14px 26px}
+.card{background:#fff;border:1px solid #e3ded2;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.sell{background:#101010;color:#fff;border:2px solid #c81e28}
+.sell h2{font-size:1.45rem}
+.sell p{color:#cfcfcf;font-size:.88rem;margin-top:5px}
+.circs{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:nowrap;overflow-x:auto}
+.c{flex:0 0 auto;width:52px;height:52px;border:2px dashed #6d6d6d;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#9a9a9a;font-weight:700}
+.c.on{border-style:solid;border-color:#e0232e;color:#fff;background:#e0232e}
+.c.free{border:2px solid #2fbf71;color:#2fbf71;font-size:.62rem;font-weight:800;letter-spacing:.5px}
+.c.free.on{background:#2fbf71;color:#fff}
+.sell .lleva{color:#fff;font-size:.9rem;font-weight:600}
+h2.sec{font-size:1.4rem;display:flex;align-items:center;gap:10px;color:#141414}
+.num{background:#e0232e;color:#fff;width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:800;flex:0 0 auto}
+.nota{color:#8a8578;font-size:.88rem;margin:10px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+button.op{background:#fff;border:1.5px solid #ddd8cc;border-radius:10px;padding:11px 12px;text-align:left;cursor:pointer;font-family:'Inter',sans-serif}
+button.op b{display:block;font-size:.92rem;color:#161616}
+button.op span{font-size:.8rem;color:#8a8578}
+button.op.sel{border-color:#e0232e;background:#fdf0f0}
+.dias{display:flex;gap:9px;overflow-x:auto;padding:12px 2px 8px}
+.dia{flex:0 0 auto;width:64px;background:#fff;border:1.5px solid #ddd8cc;border-radius:10px;padding:8px 4px 7px;text-align:center;cursor:pointer;font-family:'Inter',sans-serif}
+.dia small{display:block;color:#8a8578;font-size:.72rem}
+.dia b{display:block;font-family:'Oswald',sans-serif;font-size:1.3rem;line-height:1.15;color:#141414}
+.dia.sel{border-color:#e0232e;background:#fdf0f0}
+.fest{display:inline-block;background:#2456d6;color:#fff;font-size:.62rem;font-weight:700;border-radius:5px;padding:2px 7px;margin-top:5px}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.horas button.op{text-align:center;font-weight:700}
+label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 7px}
+input{width:100%;padding:13px 14px;border:1.5px solid #ddd8cc;border-radius:10px;background:#f6f2ea;font-size:1rem;color:#161616}
+input::placeholder{color:#a39c8d}
+#res{width:100%;margin-top:18px;background:#e0232e;color:#fff;border:none;border-radius:10px;padding:15px;font-family:'Oswald',sans-serif;font-size:1.25rem;font-weight:600;cursor:pointer;letter-spacing:.5px}
+#err{display:none;margin-top:14px;color:#b01a24;font-size:.9rem;font-weight:600}
+#ok{display:none;margin-top:16px;background:#eefaf2;border:1.5px solid #2fbf71;border-radius:12px;padding:16px;text-align:center}
+#ok h3{color:#1d8a4c;margin-bottom:6px}
+footer{background:#101010;color:#bdbdbd;text-align:center;font-size:.8rem;padding:14px 10px 18px}
+@media(max-width:430px){.grid{grid-template-columns:repeat(3,1fr)}button.op b{font-size:.82rem}h1{font-size:2.15rem}.c{width:44px;height:44px}}
+</style></head><body>
+<div class="stripe"></div>
+<header><div class="hwrap">
+<h1>Ysaax_<span class="r">Barber</span><span class="pole">💈</span></h1>
+<p>Reserva tu cita en un minuto: elige corte, día y hora.</p>
+<div class="pr"><div><b>6 €</b><span>Cualquier corte</span></div><div><b>8 €</b><span>Corte + barba o cejas</span></div></div>
+</div></header>
+<main>
+<div class="card sell"><h2 class="cond">Tarjeta de sellos</h2>
+<p>Cada corte suma un sello. Al llegar a 6, tu siguiente corte es gratis.</p>
+<div class="circs" id="circs"></div>
+<p class="lleva" id="lleva"></p></div>
+<div class="card"><h2 class="sec"><span class="num">1</span>Elige tu corte</h2><div class="grid" id="cortes">
+<button type="button" class="op" data-v="Taper Fade"><b>Taper Fade</b><span>6 €</span></button>
+<button type="button" class="op" data-v="Mid Fade"><b>Mid Fade</b><span>6 €</span></button>
+<button type="button" class="op" data-v="Low Fade"><b>Low Fade</b><span>6 €</span></button>
+<button type="button" class="op" data-v="Mohicano"><b>Mohicano</b><span>6 €</span></button>
+<button type="button" class="op" data-v="Mid Taper"><b>Mid Taper</b><span>6 €</span></button>
+<button type="button" class="op" data-v="High Taper"><b>High Taper</b><span>6 €</span></button></div></div>
+<div class="card"><h2 class="sec"><span class="num">2</span>¿Algo más?</h2><div class="grid" id="extras">
+<button type="button" class="op sel" data-v="Solo corte" data-p="6"><b>Solo corte</b><span>6 €</span></button>
+<button type="button" class="op" data-v="Corte + barba" data-p="8"><b>Corte + barba</b><span>8 €</span></button>
+<button type="button" class="op" data-v="Corte + cejas" data-p="8"><b>Corte + cejas</b><span>8 €</span></button></div></div>
+<div class="card"><h2 class="sec"><span class="num">3</span>Día</h2>
+<p class="nota">Solo fines de semana y festivos de Barcelona.</p><div class="dias" id="dias"></div></div>
+<div class="card"><h2 class="sec"><span class="num">4</span>Hora</h2>
+<p class="nota" id="nh">Primero elige un día.</p><div class="horas" id="horas"></div></div>
+<div class="card"><h2 class="sec"><span class="num">5</span>Tus datos</h2>
 <label for="nom">Nombre</label><input id="nom" type="text" autocomplete="name" placeholder="Tu nombre">
-<label for="tel">Teléfono</label><input id="tel" type="tel" autocomplete="tel" placeholder="Tu teléfono">
+<label for="tel">Teléfono</label><input id="tel" type="tel" autocomplete="tel" placeholder="600 000 000">
 <button id="res" type="button">Reservar cita</button><div id="err"></div>
-<div id="ok"><h3>✅ ¡Cita reservada!</h3><p id="resumen"></p></div></section>
-<footer>Ysaax_Barber 💈 · Fines de semana y festivos de Barcelona · 10:00 – 20:00</footer></div>
+<div id="ok"><h3>✅ ¡Cita reservada!</h3><p id="resumen"></p></div></div>
+</main>
+<div class="stripe"></div>
+<footer>Ysaax_Barber 💈 · Fines de semana y festivos de Barcelona · 10:00 – 20:00</footer>
 <script>
 const S={corte:null,extra:'Solo corte',precio:6,dia:null,hora:null};
-function grupo(id,cb){const b=document.getElementById(id);b.addEventListener('click',e=>{const x=e.target.closest('button.op');if(!x)return;b.querySelectorAll('button.op').forEach(y=>y.classList.remove('sel'));x.classList.add('sel');cb(x)})}
+function grupo(id,cb){const b=document.getElementById(id);b.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;b.querySelectorAll('button').forEach(y=>y.classList.remove('sel'));x.classList.add('sel');cb(x)})}
 grupo('cortes',b=>S.corte=b.dataset.v);grupo('extras',b=>{S.extra=b.dataset.v;S.precio=+b.dataset.p});
-grupo('dias',b=>{S.dia=b.dataset.v;S.hora=null;pintar()});grupo('horas',b=>S.hora=b.dataset.v);
-const dias=[['Mar 8 Dic',1],['Sáb 12 Dic',0],['Dom 13 Dic',0],['Sáb 19 Dic',0],['Dom 20 Dic',0],['Vie 25 Dic',1],['Sáb 26 Dic',1],['Dom 27 Dic',0],['Vie 1 Ene',1],['Sáb 2 Ene',0],['Dom 3 Ene',0],['Mié 6 Ene',1]];
-const bd=document.getElementById('dias');dias.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='op';b.dataset.v=d[0];b.innerHTML=d[0]+(d[1]?'<small>Festivo</small>':'');bd.appendChild(b)});
-function pintar(){document.getElementById('nh').textContent='Horario: 10:00 – 20:00';const h=document.getElementById('horas');h.innerHTML='';for(let i=10;i<20;i++){const b=document.createElement('button');b.type='button';b.className='op';b.dataset.v=i+':00';b.textContent=i+':00';h.appendChild(b)}}
+grupo('horas',b=>S.hora=b.dataset.v);
+const dias=[['Mar','8','Dic',1],['Sáb','12','Dic',0],['Dom','13','Dic',0],['Sáb','19','Dic',0],['Dom','20','Dic',0],['Vie','25','Dic',1],['Sáb','26','Dic',1],['Dom','27','Dic',0],['Vie','1','Ene',1],['Sáb','2','Ene',0],['Dom','3','Ene',0],['Mié','6','Ene',1]];
+const bd=document.getElementById('dias');
+dias.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='dia';b.dataset.v=d[0]+' '+d[1]+' '+d[2];b.innerHTML='<small>'+d[0]+'</small><b>'+d[1]+'</b><small>'+d[2]+'</small>'+(d[3]?'<span class="fest">Festivo</span>':'');b.addEventListener('click',()=>{bd.querySelectorAll('button').forEach(y=>y.classList.remove('sel'));b.classList.add('sel');S.dia=b.dataset.v;S.hora=null;pintar()});bd.appendChild(b)});
+function pintar(){document.getElementById('nh').textContent='Elige una hora:';const h=document.getElementById('horas');h.innerHTML='';for(let i=10;i<20;i++){const b=document.createElement('button');b.type='button';b.className='op';b.dataset.v=i+':00';b.textContent=i+':00';h.appendChild(b)}}
+let sellos=parseInt(localStorage.getItem('ysaax_sellos')||'0',10);if(isNaN(sellos)||sellos<0)sellos=0;if(sellos>6)sellos=6;
+function pintarSellos(){const c=document.getElementById('circs');c.innerHTML='';for(let i=1;i<=6;i++){const d=document.createElement('div');d.className='c'+(i<=sellos?' on':'');d.textContent=i;c.appendChild(d)}const f=document.createElement('div');f.className='c free'+(sellos>=6?' on':'');f.textContent='GRATIS';c.appendChild(f);
+document.getElementById('lleva').textContent=sellos>=6?'¡Tienes los 6 sellos! Tu siguiente corte es gratis.':'Llevas '+sellos+' de 6 sellos. Te faltan '+(6-sellos)+' para un corte gratis.'}
+pintarSellos();
 document.getElementById('res').addEventListener('click',()=>{const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.trim(),err=document.getElementById('err');
 const falta=!S.corte?'elige un corte':!S.dia?'elige un día':!S.hora?'elige una hora':!nom?'escribe tu nombre':!tel?'escribe tu teléfono':null;
 if(falta){err.textContent='⚠️ Te falta: '+falta+'.';err.style.display='block';document.getElementById('ok').style.display='none';return}
-err.style.display='none';document.getElementById('resumen').textContent=nom+' · '+S.extra+' ('+S.corte+') · '+S.dia+' a las '+S.hora+' · '+S.precio+' € · Tel: '+tel;const ok=document.getElementById('ok');ok.style.display='block';ok.scrollIntoView({behavior:'smooth'})});
+err.style.display='none';if(sellos<6){sellos++;localStorage.setItem('ysaax_sellos',String(sellos));pintarSellos()}
+document.getElementById('resumen').textContent=nom+' · '+S.extra+' ('+S.corte+') · '+S.dia+' a las '+S.hora+' · '+S.precio+' € · Tel: '+tel;
+const ok=document.getElementById('ok');ok.style.display='block';ok.scrollIntoView({behavior:'smooth'})});
 </script></body></html>
