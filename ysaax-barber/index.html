@@ -108,6 +108,8 @@ document.getElementById('res').addEventListener('click',()=>{const nom=document.
 const falta=!S.corte?'elige un corte':!S.dia?'elige un día':!S.hora?'elige una hora':!nom?'escribe tu nombre':!tel?'escribe tu teléfono':null;
 if(falta){err.textContent='⚠️ Te falta: '+falta+'.';err.style.display='block';document.getElementById('ok').style.display='none';return}
 err.style.display='none';if(sellos<6){sellos++;localStorage.setItem('ysaax_sellos',String(sellos));pintarSellos()}
-document.getElementById('resumen').textContent=nom+' · '+S.extra+' ('+S.corte+') · '+S.dia+' a las '+S.hora+' · '+S.precio+' € · Tel: '+tel;
+const msg='Hola Ysaax_Barber 💈 Quiero reservar una cita: '+S.extra+' ('+S.corte+') el '+S.dia+' a las '+S.hora+'. Precio: '+S.precio+' €. Soy '+nom+', mi teléfono es '+tel+'.';
+                                                             window.open('https://wa.me/34698384150?text='+encodeURIComponent(msg),'_blank');
+                                                             document.getElementById('resumen').textContent='Se ha abierto tu WhatsApp con la cita lista para enviar a Ysaax: '+nom+' · '+S.extra+' ('+S.corte+') · '+S.dia+' a las '+S.hora+' · '+S.precio+' €';
 const ok=document.getElementById('ok');ok.style.display='block';ok.scrollIntoView({behavior:'smooth'})});
 </script></body></html>
