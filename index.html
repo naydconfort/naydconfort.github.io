@@ -898,5 +898,16 @@ translateStatic();
 initFX();
 openLegal('sobre'); show('home');
 </script>
+
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if(!a) return;
+  if(/^https:\/\/(www\.)?amazon\.(es|com|com\.br|fr|it)\//.test(a.href)){
+    e.preventDefault();
+    window.location.href = a.href;
+  }
+}, true);
+</script>
 </body>
 </html>
