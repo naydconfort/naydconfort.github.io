@@ -406,12 +406,12 @@ header{background:rgba(8,8,10,.66);backdrop-filter:blur(16px) saturate(1.35);-we
       <div class="grid" id="champGrid" style="margin-top:14px"></div>
     </div>
 
-    <div class="zone">
+    <div class="zone" id="zona-virales">
       <div class="zone-head"><h2 data-i18n="popularHead">🔥 Más populares</h2><span class="sub" data-i18n="popularSub">Los más virales de la tienda</span></div>
       <div class="sec"><div class="railwrap"><div class="rail" id="railVirales"></div></div></div>
     </div>
 
-    <div class="zone">
+    <div class="zone" id="zona-novedades">
       <div class="zone-head"><h2 data-i18n="newHead">✨ Novedades</h2><span class="sub" data-i18n="newSub">Lo último que llega a la tienda</span></div>
       <div class="sec"><div class="railwrap"><div class="rail" id="railNovedades"></div></div></div>
     </div>
@@ -908,6 +908,83 @@ document.addEventListener('click', function(e){
     window.location.href = a.href;
   }
 }, true);
+</script>
+
+<script>
+/* ===== Enlaces profundos y medición de clics (2026-12-09) =====
+   Aterrizaje directo: ?pais=br&seccion=consolas&idioma=pt
+   Medición: cada clic de salida a Amazon se registra en dataLayer (listo
+   para Google Analytics 4 en cuanto exista el ID de medición) y en un
+   registro local del navegador (nc_clicks, últimos 200). */
+(function(){
+  function dlNorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  window.ncTrack = function(action, data){
+    try{
+      var ev = { event:'nc_'+action, action:action, store:(typeof store!=='undefined'?store:''), lang:(typeof lang!=='undefined'?lang:''), page:location.pathname+location.search, ts:Date.now() };
+      if(data) for(var k in data) ev[k]=data[k];
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(ev);
+      if(typeof window.gtag==='function'){ var g={}; for(var k2 in ev){ if(k2!=='event') g[k2]=ev[k2]; } window.gtag('event', action, g); }
+      var log=[]; try{ log=JSON.parse(localStorage.getItem('nc_clicks')||'[]'); }catch(e){}
+      log.push(ev); if(log.length>200) log=log.slice(-200);
+      try{ localStorage.setItem('nc_clicks', JSON.stringify(log)); }catch(e){}
+    }catch(e){}
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var m = a.href.match(/^https:\/\/(www\.)?amazon\.(es|com|com\.br|fr|it)\/dp\/([A-Z0-9]{10})/i);
+    if(m){ window.ncTrack('click_amazon', { asin:m[3].toUpperCase(), domain:'amazon.'+m[2].toLowerCase(), section:(typeof curView!=='undefined'?curView:'') }); return; }
+    if(/amazon\.(es|com|com\.br|fr|it)\/shop\//i.test(a.href)) window.ncTrack('click_amazon_shop', {});
+  }, true);
+
+  var DL = new URLSearchParams(location.search);
+  var PAIS = { es:'es', espana:'es', spain:'es', us:'us', eeuu:'us', usa:'us', br:'br', brasil:'br', brazil:'br', fr:'fr', francia:'fr', france:'fr', it:'it', italia:'it', italy:'it' };
+  var pais = PAIS[dlNorm(DL.get('pais')||DL.get('tienda')||DL.get('store')||'').replace(/\s+/g,'')];
+  var idioma = dlNorm(DL.get('idioma')||DL.get('lang')||'');
+  if(idioma && typeof I18N!=='undefined' && I18N[idioma] && idioma!==lang){ try{ setLang(idioma); }catch(e){} }
+  if(pais){ try{ setStore(pais); }catch(e){} }
+  var sec = dlNorm(DL.get('seccion')||DL.get('section')||'').trim();
+  window.ncTrack('landing', { pais_param:pais||'', seccion_param:sec||'', idioma_param:idioma||'' });
+  if(!sec) return;
+  function goZone(id){ show('home'); setTimeout(function(){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }, 150); }
+  function jumpSection(i){
+    if(i<0 || i>=SECTIONS.length) return;
+    if(i<9){ show('tienda'); fSection.value=String(i); renderTienda(); }
+    else goZone('sec-'+i);
+  }
+  var ZONES = { consolas:'zona-consolas', libros:'libros', destacados:'destacados', virales:'zona-virales', populares:'zona-virales', novedades:'zona-novedades', supervivencia:'zona-supervivencia', 'para-el':'zona-el', 'para-ella':'zona-ella' };
+  if(ZONES[sec]){ goZone(ZONES[sec]); return; }
+  if(/^\d+$/.test(sec)){ jumpSection(parseInt(sec,10)); return; }
+  var PREFS = {
+    'tecnologia': ['tecnologia e gadgets','tecnologia e gadget','tecnologie et gadgets','tecnologia','tecnologie','gadget'],
+    'tecnologia-amazon': ['tecnologia amazon','technologie amazon','tecnologie amazon'],
+    'moda-mujer': ['moda femenina','moda feminina','mode femme','moda donna'],
+    'moda-hombre': ['moda masculina','mode homme','moda uomo'],
+    'moda': ['moda femenina','moda feminina','mode femme','moda donna','moda masculina'],
+    'reacondicionados': ['recondicion','seminov','renewed','reconditionn','ricondizion','segunda mano','seconde main','seconda mano','pre-owned'],
+    'telefonos': ['telefonos','telephones','smartphone','celulares','telefon'],
+    'mascotas': ['mascotas','animaux','animali','pets','perros y gatos','caes e gatos','chiens et chats','cani e gatti'],
+    'cocina': ['cocina','cozinha','cuisine','cucina','kitchen'],
+    'hogar': ['hogar y cocina','casa e cozinha','casa e cucina','maison et cuisine','hogar','casa'],
+    'belleza': ['belleza','beleza','beaute','bellezza','beauty'],
+    'juguetes': ['juguetes','brinquedos','jouets','giocattoli','toys'],
+    'ninos': ['criancas','enfants','bambini','ninos','infantil','enfant','bambino'],
+    'calzado-mujer': ['zapatos de mujer','sapatos femininos','chaussures femme','scarpe donna'],
+    'calzado-hombre': ['zapatos de hombre','sapatos masculinos','chaussures homme','scarpe uomo'],
+    'regalos': ['regalos','presentes','cadeaux','regali','gifts'],
+    'freidoras': ['freidoras','fritadeiras','friteuses','friggitrici'],
+    'iluminacion': ['iluminacion','iluminacao','eclairage','illuminazione']
+  };
+  var prefs = PREFS[sec] || [sec.replace(/-/g,' ')];
+  var idx = -1;
+  for(var pi=0; pi<prefs.length && idx<0; pi++){
+    for(var si=0; si<SECTIONS.length; si++){
+      if(dlNorm(SECTIONS[si]).indexOf(prefs[pi])>=0){ idx=si; break; }
+    }
+  }
+  if(idx>=0) jumpSection(idx);
+})();
 </script>
 </body>
 </html>
