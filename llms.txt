@@ -1,0 +1,28 @@
+# NAYD'CONFORT
+
+> NAYD'CONFORT es una web en español de recomendaciones y ofertas de Amazon España: productos más vendidos y con buenas notas en moda para ella y para él, calzado, belleza y perfumes, hogar, termos y botellas, supervivencia y aire libre, además de libros para colorear para niños publicados por la propia tienda. Como asociado de Amazon, obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables; los precios y la disponibilidad son los que muestra Amazon en el momento de la compra.
+
+La web está en español y se centra en Amazon España. Su portada organiza los productos en tres zonas principales (Para Ella, Para Él y Supervivencia) y en secciones de destacados, más populares y novedades. Las guías de compra explican con detalle qué mirar antes de comprar, sin limitarse a listar productos.
+
+## Páginas principales
+
+- [Portada — NAYD'CONFORT](https://naydconfort.github.io/): Ofertas y productos más vendidos en Amazon España, organizados por zonas: Para Ella, Para Él, Supervivencia, Destacados, Más populares y Novedades, y la sección de libros para colorear.
+
+## Guías de compra
+
+- [Libros para colorear para niños de 4 a 8 años](https://naydconfort.github.io/guias/libros-para-colorear-ninos.html): Cómo elegir un libro para colorear por edad y por tema (animales, dinosaurios, vehículos, granja, selva y unicornios), con dibujos grandes para lápices y rotuladores; incluye la sección de matemáticas jugando y preguntas frecuentes.
+- [Mejores termos y botellas reutilizables](https://naydconfort.github.io/guias/mejores-termos-y-botellas.html): Cómo elegir termos y botellas de acero inoxidable según el uso (coche, deporte o gimnasio): capacidad, cierre antigoteo, limpieza y horas de frío; incluye el Stanley Quencher y la Owala FreeSip, y preguntas frecuentes.
+- [Botas Chelsea para mujer](https://naydconfort.github.io/guias/botas-chelsea-mujer.html): Cómo elegir botas Chelsea: la punta, el cierre (cremallera lateral o elástico) y la suela; cómo combinar botas Chelsea negras con vaqueros, falda o vestido, y preguntas frecuentes.
+
+## Secciones de la tienda en la portada
+
+- [Para Ella](https://naydconfort.github.io/): Moda, calzado, joyas, perfume y belleza para mujer.
+- [Para Él](https://naydconfort.github.io/): Moda, sastrería, calzado y accesorios para hombre.
+- [Supervivencia](https://naydconfort.github.io/): Equipo y aventura al aire libre: cerillas a prueba de tormentas, cuerda paracord, malla de camuflaje y tirachinas.
+- [Destacados](https://naydconfort.github.io/): Los campeones de la tienda, como el termo Stanley Quencher H2.0 de 40 onzas y la botella Owala FreeSip de 24 onzas.
+- [Mis libros para colorear](https://naydconfort.github.io/): Libros para colorear para niños publicados por NAYD'CONFORT, presentados en la portada y detallados en la guía de libros para colorear.
+
+## Optional
+
+- [Mapa del sitio (sitemap.xml)](https://naydconfort.github.io/sitemap.xml): Lista completa y actualizada de las direcciones públicas de la web.
+- [Robots (robots.txt)](https://naydconfort.github.io/robots.txt): Reglas para buscadores y otros rastreadores, con el enlace al mapa del sitio.
